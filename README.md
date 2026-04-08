@@ -19,7 +19,7 @@ The application manages movies, customers, and reservations. It follows a layere
 - Java
 - Spring Boot
 - Maven
-- PostgreSQL / MySQL
+- PostgreSQL 
 - Swagger (OpenAPI)
 - Postman
 
