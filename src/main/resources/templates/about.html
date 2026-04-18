@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>About - Movie Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+        }
+
+        .about-card {
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+        }
+
+        .about-header {
+            border-radius: 18px 18px 0 0 !important;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">Movie Management</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav2">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav2">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" th:href="@{/about}">About</a>
+                </li>
+
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" th:href="@{/admin/panel}">Admin Panel</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav">
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <span class="nav-link" sec:authentication="name">username</span>
+                </li>
+
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" th:href="@{/logout}">Logout</a>
+                </li>
+
+                <li class="nav-item" sec:authorize="!isAuthenticated()">
+                    <a class="nav-link" th:href="@{/login}">Login</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="card about-card">
+        <div class="card-header bg-primary text-white about-header">
+            <h2 class="mb-0">About the Project</h2>
+        </div>
+        <div class="card-body p-4">
+            <p><strong>Project Name:</strong> Movie Management System</p>
+            <p><strong>University:</strong> Sakarya University</p>
+            <p><strong>Department:</strong> Software Engineering</p>
+
+            <hr>
+
+            <p>
+                This project was developed using Spring Boot, Spring Security, Spring Data JPA,
+                Thymeleaf, PostgreSQL, Lombok and Bootstrap.
+            </p>
+
+            <p>
+                The system supports authentication, authorization, role-based access control
+                and movie-category-classification management.
+            </p>
+
+            <a th:href="@{/}" class="btn btn-primary mt-2">Back to Home</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

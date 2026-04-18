@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Genre</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+        }
+
+        .form-card {
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="card form-card">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Add Genre</h3>
+        </div>
+        <div class="card-body p-4">
+            <form th:action="@{/classifications/add}" th:object="${classification}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Movie</label>
+                    <select th:field="*{movieId}" class="form-select" required>
+                        <option value="">Select Movie</option>
+                        <option th:each="movie : ${movies}"
+                                th:value="${movie.id}"
+                                th:text="${movie.title}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Genre</label>
+                    <select th:field="*{categoryId}" class="form-select" required>
+                        <option value="">Select Genre</option>
+                        <option th:each="category : ${categories}"
+                                th:value="${category.id}"
+                                th:text="${category.name}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a th:href="@{/classifications}" class="btn btn-outline-secondary">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
